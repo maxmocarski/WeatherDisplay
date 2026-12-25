@@ -1,0 +1,9 @@
+Part,Type,Quantity,Unit price (USD),Line total (USD),Link,Vendor,Funding,Notes
+Human Presence Sensor,Part,1,5.75,5.75,https://www.aliexpress.us/item/3256811686879859.html?src=google&src=google&albch=shopping&acnt=708-803-3821&isdl=y&slnk=&plac=&mtctp=&albbt=Google_7_shopping&aff_platform=google&aff_short_key=UneMJZVf&gclsrc=aw.ds&albagn=888888&ds_e_adid=&ds_e_matchtype=&ds_e_device=c&ds_e_network=x&ds_e_product_group_id=&ds_e_product_id=en3256811686879859&ds_e_product_merchant_id=5851713403&ds_e_product_country=US&ds_e_product_language=en&ds_e_product_channel=online&ds_e_product_store_id=&ds_url_v=2&albcp=19558607238&albag=&isSmbAutoCall=false&needSmbHouyi=false&gad_source=1&gad_campaignid=19566915268&gbraid=0AAAAAD6I-hGxIBUKMOK46DAhZWsr9q_Fc&gclid=Cj0KCQiAorPZBhDGARIsALE1dIYODZ93JvQs5mJoy32f7mWLkZtS0cuEwEW2ouNpJrK9P6YAdHo3X3AaApm1EALw_wcB&gatewayAdapt=glo2usa,aliexpress,Grant,
+Speakers,Part,1,1.75,1.75,https://www.aliexpress.us/item/3256809007709579.html,aliexpress,Grant,
+Temperature and Humidity Sensor,Part,1,4.91,4.91,https://www.aliexpress.us/item/3256807612210031.html,aliexpress,Grant,
+4.0 Inch LCD touch screen,Part,1,15.95,15.95,https://www.aliexpress.us/item/3256807312886680.html,aliexpress,Grant,
+ESP32-S3-Zero Mini Dev Board,Part,1,6.76,6.76,https://www.aliexpress.us/item/3256812546916539.html,aliexpress,Grant,
+Shipping,Shipping,1,16.48,16.48,,,Grant,
+Tax,Tax or fee,1,2.73,2.73,,,Grant,
+Total,,,,54.33,,,,
