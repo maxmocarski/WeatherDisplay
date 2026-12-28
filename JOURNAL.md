@@ -3,7 +3,7 @@ title: "Weather Display"
 github: "https://github.com/maxmocarski/WeatherDisplay"
 description: "My parents weather display they have had for 15 years, I want to make another one that will last as long. My goals are to keep this as simple as possible, so that it can last long, tell the inside and outside temperature accutately and reliably."
 created_at: "2026-12-15"
-total_time: "13h"
+total_time: "16h"
 ---
 
 # December 15, 2026: Started the idea and made the plan for this.
@@ -119,3 +119,18 @@ The project is basically almost done, all I have to do is write the readme, get 
 ![](https://fabricate.hackclub-assets.com/84e87c4be47d584535ddaddac66f3937b058ed8a634eee43ff05e4bef05102cb/image-png/Screenshot%202026-12-26%20230630.png)
 
 **Total time spent: 4h**
+
+# December 27, 2026: BOM, README.md and Firmware
+<!-- fabricate:entry 8150 -->
+
+Alright, finshed up the final BOM, the readme.md and the firmware in arduino IDE.
+
+For the BOM, I added the price of the custom PCB, I am usign JLCPCB as it will be cheaper than PCBway.
+For the firmware I made it pretty simple similar to my desktop homelab display, I added a national weather service waether jsut incase the temperature sensor bugs out annd it can corroborates its values.
+For the readme.md I made it easy to parse, I have realised that typing paragraphs makes life harder, I feel like now that I am out of supplemetal territory, my writing amount has gone down drastically, I kind of leave out the new learning aspect btu with this project its more like refining my skills rather than getitng new ones, liek for instance I have gotten alot better at KiCAD and FreeCAD, both of which I was familiar with but I have gotten a ton better. However I did tap into my supplemtal writng skills beacsue I feel liek the readme looking nice and being precise is more important that it being short and sweet. 
+Also on the readme.md I used some .md feautres I saw on instagram like the dropdown feature, which I think is pretty cool.
+
+
+![](https://fabricate.hackclub-assets.com/d8908033026128072ce289d314fb8551b4f0e9d7c830b997515571c1fa7f0038/image-png/image.png)
+
+**Total time spent: 3h**
