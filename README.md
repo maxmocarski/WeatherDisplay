@@ -1,7 +1,20 @@
 ## Weather Display
 My parents have had the same weather display for 15 years. I’m building its replacement with a couple goals in mind, make it last long, make it accurate enough and put infomration that is actually helpful and viewable, whithout being too loud.
 
-[Build journal](JOURNAL.md) · [Arduino sketch](Firmware/WeatherDisplay.ino) · [Schematic](Hardware/Schematic/Schematic.pdf) · [PCB files](Hardware/KiCAD/) · [Enclosure](Hardware/CAD/) · [Parts and costs](BOM.csv)
+[Full model](#full-model) · [PCB](#pcb-and-schematic) · [Wiring diagram](#wiring-diagram) · [Build journal](JOURNAL.md) · [Arduino sketch](Firmware/WeatherDisplay.ino) · [Schematic](Hardware/Schematic/Schematic.pdf) · [PCB files](Hardware/KiCAD/) · [Enclosure](Hardware/CAD/) · [Parts and costs](BOM.csv)
+
+## Full model
+
+[![FreeCAD project view from the December 26 build journal](https://fabricate.hackclub-assets.com/261ddf13aeee38a0604a3c11f418a1937f1c5c6ba415aec00f53e0c13f2465c8/image-png/Screenshot%202026-12-26%20230621.png)](https://fabricate.hackclub-assets.com/261ddf13aeee38a0604a3c11f418a1937f1c5c6ba415aec00f53e0c13f2465c8/image-png/Screenshot%202026-12-26%20230621.png)
+
+## Second CAD view and rear panel
+
+[![Second view of the WeatherDisplay CAD project](https://fabricate.hackclub-assets.com/84e87c4be47d584535ddaddac66f3937b058ed8a634eee43ff05e4bef05102cb/image-png/Screenshot%202026-12-26%20230630.png)](https://fabricate.hackclub-assets.com/84e87c4be47d584535ddaddac66f3937b058ed8a634eee43ff05e4bef05102cb/image-png/Screenshot%202026-12-26%20230630.png)
+
+The two honeycomb grilles line up with the speakers. The slots between them let air through the rear panel.
+
+[FreeCAD source](Hardware/CAD/WeatherDisplay-Max-Final.FCStd) · [Complete STEP assembly](Hardware/CAD/WeatherDisplay-Checked.step)
+
 
 ## Using the display
 
@@ -34,7 +47,6 @@ flowchart TD
 
 The sketch reads the indoor sensor every **5 seconds** and requests outdoor conditions every **10 minutes**. A separate FreeRTOS task handles the network request so a slow download doesn’t block touch input. It passes the latest successful reading to the display through a one-item queue.
 
-If Wi-Fi drops out, indoor sensing and touch controls keep running. The display retains the last outdoor reading and shows a connection warning. Once connected, the firmware retries a failed weather request after a minute. It flags the reading as overdue after 30 minutes without a successful update.
 
 ## Hardware
 
@@ -46,9 +58,8 @@ If Wi-Fi drops out, indoor sensing and touch controls keep running. The display 
 | LD2410C radar | Digital presence signal for dimming | J5 |
 | MAX98357A amplifier and two speakers | Optional hardware for future audio | J6 through J9 |
 
-The weather interface works independently of the audio hardware. The current sketch reserves the I²S pins but does not play audio.
-
-The [purchasing list](BOM.csv) totals **$54.33** for the items, shipping and tax recorded there. It leaves out PCB fabrication, the amplifier, some assembly parts and the printed enclosure. Check the following table and the [schematic](Hardware/Schematic/Schematic.pdf) when gathering parts for a complete build.
+The weather interface works independently of the audio hardware.
+Check the following table and the [schematic](Hardware/Schematic/Schematic.pdf) when gathering parts for a complete build.
 
 ### Through-hole parts
 
@@ -62,6 +73,76 @@ I switched the resistor and capacitors to through-hole footprints so I could use
 | C5, C6 | 2 | 10 µF radial electrolytic | Ø 5 mm | 2.00 mm |
 
 C1 and C6 have their positive leads on 5 V. C5 has its positive lead on 3.3 V. All three negative leads go to ground. Match the positive lead to the **+** on the PCB.
+
+## PCB and schematic
+
+| Display side | Component side |
+| --- | --- |
+| [![PCB front with the 14-pin LCD socket footprint and four mounting holes](Images/PCB-Front.png)](Images/PCB-Front.png) | [![PCB back with through-hole resistor and capacitor footprints and module headers](Images/PCB-Back.png)](Images/PCB-Back.png) |
+| J4 connects to the screen. | J1 and J2 hold the ESP32 with its USB-C port at the top. |
+
+<details>
+<summary><strong>Earlier KiCad screenshots and the switch to through-hole parts</strong></summary>
+
+I originally laid out R3 and five of the capacitors as surface-mount parts. When I checked what I had on hand, most of my parts had leads. I changed those six footprints and kept the connector positions and mounting holes in place.
+
+| Original front | Original back |
+| --- | --- |
+| ![First KiCad 3D view of the display socket](Images/First-PCB-Front.webp) | ![First KiCad 3D view showing the original surface-mount parts](Images/First-PCB-Back.webp) |
+
+</details>
+
+### Schematic
+
+[![WeatherDisplay schematic showing the ESP32 headers, touchscreen, sensors and optional amplifier](Images/Schematic.png)](Hardware/Schematic/Schematic.pdf)
+
+[Open the schematic PDF for readable net labels](Hardware/Schematic/Schematic.pdf) · [Edit the schematic in KiCad](Hardware/KiCAD/weather_display.kicad_sch)
+
+## Wiring diagram
+
+The carrier routes these signals through the PCB. Use the diagram to orient the modules and check cables. Signal labels use **ESP32 GPIO numbers**. Labels marked “Pin” refer to the connector. The table below uses **connector pin numbers**, starting at the square pad on each header.
+
+```mermaid
+flowchart TD
+    esp["ESP32-S3-Zero · J1 and J2"]
+    esp <-->|"SDA 1 · SCL 2"| sensor["J3 · AHT20"]
+    esp -->|"SCK 13 · MOSI 11 · CS 10"| lcd["J4 · ST7796S LCD"]
+    esp -->|"DC 9 · Backlight 12"| lcd
+    esp -->|"Reset 7"| reset["J4 · Shared reset"]
+    reset -->|"Pin 4"| lcd
+    reset -->|"Pin 11"| touch["J4 · FT6336U touch"]
+    esp <-->|"SDA 4 · SCL 5"| touch
+    radar["J5 · LD2410C OUT"] -->|"Pin 3"| resistor["R3 · 4.7 kΩ"]
+    resistor -->|"GPIO 44"| esp
+```
+
+| Header | Power | Ground | Signal pins |
+| --- | --- | --- | --- |
+| J3 · Indoor sensor | Pin 3 · 3.3 V | 4 | 1 SCL, 2 SDA |
+| J4 · LCD | Pin 1 · 3.3 V | 2 | 3 CS, 4 reset, 5 DC, 6 MOSI, 7 SCK, 8 backlight |
+| J4 · Touch | Shared with LCD | Shared with LCD | 10 SCL, 11 reset, 12 SDA |
+| J5 · Radar | Pin 5 · 5 V | 4 | 3 OUT through R3 |
+| J6 · Optional amplifier | Pin 7 · 5 V | 6 | 1 LRC, 2 BCLK, 3 DIN |
+
+Leave J4 pins 9, 13 and 14, J5 pins 1 and 2, and J6 pins 4 and 5 unconnected. Check the pin order on the actual breakout before plugging it in.
+
+<details>
+<summary><strong>Optional speaker wiring</strong></summary>
+
+The MAX98357A plugs into J6. BCLK uses GPIO 6, LRC uses GPIO 8 and DIN uses GPIO 43. Connect the amplifier’s speaker output to J9. The board connects J7 pin 2 to J8 pin 1, putting the two speakers in series.
+
+```mermaid
+flowchart LR
+    a["J9 pin 1 · OUT+"] ---|"J7 pin 1"| s1["Speaker 1"]
+    s1 ---|"J7 pin 2 to J8 pin 1"| s2["Speaker 2"]
+    s2 ---|"J8 pin 2"| b["J9 pin 2 · OUT−"]
+```
+
+Connect each speaker’s positive lead to pin 1 and its negative lead to pin 2. Keep both amplifier outputs isolated from ground. Audio playback is still planned.
+
+</details>
+
+
 
 ## Building the display
 
